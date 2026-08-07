@@ -1,6 +1,6 @@
 from starlette_wtf.csrf import (CSRFProtectMiddleware, csrf_protect,
                                 csrf_token, CSRFError)
-from starlette_wtf.form import StarletteForm
+from starlette_wtf.form import StarletteForm, FileRequired
 
 
 __all__ = [
@@ -8,5 +8,6 @@ __all__ = [
     'CSRFProtectMiddleware',
     'csrf_protect',
     'csrf_token',
-    'CSRFError'
+    'CSRFError',
+    'FileRequired'
     ]
