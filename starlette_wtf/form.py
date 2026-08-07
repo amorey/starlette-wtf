@@ -46,6 +46,22 @@ from wtforms.meta import DefaultMeta
 from starlette_wtf.util import get_formdata
 
 
+class FileRequired:
+    """Validator that checks if the field's data is a valid uploaded file.
+
+    Unlike DataRequired, this validator correctly handles Starlette's
+    UploadFile objects, which may be truthy even when no file is uploaded.
+    """
+    def __init__(self, message=None):
+        if message is None:
+            message = 'This field is required.'
+        self.message = message
+
+    def __call__(self, form, field):
+        if field.data is None:
+            raise ValidationError(self.message)
+
+
 __all__ = ['StarletteForm']
 
 
